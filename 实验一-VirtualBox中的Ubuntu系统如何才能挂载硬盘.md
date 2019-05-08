@@ -6,7 +6,8 @@ VirtualBox版本为6.0.6
 
 1.安装Guest Additions功能，中文名叫作安装增强功能，这个选项就在最上方的设备栏中
 
-2.到VirtualBox的官网下载扩展包(Oracle VM VirtualBox Extension Pack)，具体的官网地址是：https://www.virtualbox.org/wiki/Downloads，注意在选择扩展包的版本时一定要和当前VirtualBox的版本匹配，否则扩展包是无法安装上的，如我的VirtualBox版本是6.0.6,那么扩展包的版本也应该是6.0.6，旧版本的扩展包在VirtualBox older builds中，下载完成后我的扩展包的名字是：Oracle_VM_VirtualBox_Extension_Pack-6.0.6.vbox-extpack，双击它进行安装（前提是你已经安装过了VirtualBox软件，否则双击它是没用的），在安装过程中，对话框一直点同意或是就可以了。
+2.到VirtualBox的官网下载扩展包(Oracle VM VirtualBox Extension Pack)，具体的官网地址是：https://www.virtualbox.org/wiki/Downloads，
+注意在选择扩展包的版本时一定要和当前VirtualBox的版本匹配，否则扩展包是无法安装上的，如我的VirtualBox版本是6.0.6,那么扩展包的版本也应该是6.0.6，旧版本的扩展包在VirtualBox older builds中，下载完成后我的扩展包的名字是：Oracle_VM_VirtualBox_Extension_Pack-6.0.6.vbox-extpack，双击它进行安装（前提是你已经安装过了VirtualBox软件，否则双击它是没用的），在安装过程中，对话框一直点同意或是就可以了。
 
 3.安装完扩展包后，打开终端，尝试运行命令：sudo adduser your_user_name vboxusers，其中your_user_name 是你当前登录用户的用户名，你要根据实际情况更改。如果提示说vboxusers这个组不存在，你需要运行另一条命令：sudo adduser $USERNAME vboxusers来添加用户组，其中USERNAME是你当前登录用户的用户名，然后你再运行步骤3最开始的那条命令，你就会发现问题解决了！
 
