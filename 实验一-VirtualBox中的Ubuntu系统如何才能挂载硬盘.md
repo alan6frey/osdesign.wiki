@@ -13,7 +13,8 @@ VirtualBox版本为6.0.6
 
 4.重启宿主机
 
-5.重启后，先插上U盘，再启动虚拟机，点击此虚拟机的VirtualBox菜单：设备→分配USB设备，在列出的USB设备列表中找到你的U盘名字，点击。然后虚拟机里应该就会出现找到新硬件的提示了(这步我不知道有没有用：设备→USB→USB设置→添加是你USB名称的USB筛选器(利用最右侧第二个蓝按钮))。如若不行，原因应该是USB控制器的版本选择不对，以我为例，我的U盘的名字是：Kingston DataTraveler 3.0，所以应选择3.0的控制器，而之前我选择的是2.0的，所以无法挂载U盘，这时需要在VirtualBox的设置中的“USB设备”设置里，将“启用USB3.0（xHCI）控制器”选中，再重启虚拟机，这时再重复步骤5的第一句话，done!
+5.重启后，先插上U盘，再启动虚拟机，点击此虚拟机的VirtualBox菜单：设备→分配USB设备，在列出的USB设备列表中找到你的U盘名字，点击。然后虚拟机里应该就会出现找到新硬件的提示了(这步我不知道有没有用：设备→USB→USB设置→添加是你USB名称的USB筛选器(利用最右侧第二个蓝按钮))。如若不行，原因应该是USB控制器的版本选择不对，以我为例，我的U盘的名字是：Kingston DataTraveler 3.0，所以应选择3.0的控制器，而之前我选择的是2.0的，所以无法挂载U盘，这时需要在VirtualBox的设置中的“USB设备”设置里，将“启用USB3.0（xHCI）控制器”选中，如下图所示，再重启虚拟机，这时再重复步骤5的第一句话，done!
+![USB控制器设置](https://github.com/alan6frey/osdesign/blob/master/images/exp11.png)
 
 参考链接：https://www.cnblogs.com/ppneo/p/5798330.html
 
