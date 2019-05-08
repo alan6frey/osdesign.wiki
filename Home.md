@@ -4,4 +4,4 @@
 
   目录：
 
-  实验一 VirtualBox中的Ubuntu系统如何才能挂载硬盘
+  实验一 [VirtualBox中的Ubuntu系统如何才能挂载硬盘](https://github.com/alan6frey/osdesign/wiki/%E5%AE%9E%E9%AA%8C%E4%B8%80-VirtualBox%E4%B8%AD%E7%9A%84Ubuntu%E7%B3%BB%E7%BB%9F%E5%A6%82%E4%BD%95%E6%89%8D%E8%83%BD%E6%8C%82%E8%BD%BD%E7%A1%AC%E7%9B%98)
