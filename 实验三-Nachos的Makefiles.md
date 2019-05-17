@@ -39,6 +39,8 @@ _**gcc的执行过程 **_
 
 具体过程也就是如下图所示：
 
+![gcc执行过程](https://github.com/alan6frey/osdesign/blob/master/images/gcc1.png)
+
 参考链接：https://www.cnblogs.com/xiel/p/3613919.html
 
 https://blog.csdn.net/betty13006159467/article/details/78394974
