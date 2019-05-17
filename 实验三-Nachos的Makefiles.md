@@ -78,25 +78,31 @@ gcc [options] [filenames]
 
 g++ -MM -g -Wall -Wshadow -I../threads -I../machine -DTHREADS -DHOSTS_ALPHA -DCHANGED main.cc
 
-这句命令是什么意思呢？首先说明一下写这句命令时所处的环境：这句命令是在Ubuntu的终端中写的，写这条前，路径已经被切换到，如下图所示，我们
+这句命令是什么意思呢？首先说明一下写这句命令时所处的环境：这句命令是在Ubuntu的终端中写的，写这条前，路径已经被切换到~/CSC/nachos-3.4-UALR05/nachos-3.4/code/threads，如下图所示，我们可以看到终端中已经被切换到了这个路径，切换到这个路径是因为我们想查看该目录中的程序main.cc依赖于哪些程序，上面这条命令就可以列main.c这个程序所依赖的程序。刚开始我以为当前目录指的是main.cc所在目录，但后来的实验告诉我，当前目录并不是这个意思，详见以下的解释：
 
-可以看到终端中已经被切换到了这个路径，切换到这个路径是因为我们想查看该目录中的程序main.cc依赖于哪些程序，上面这条命令就可以列main.c这
+执行上面这条命令后，首先进入程序main.cc,寻找其头文件，再通过main.cc的头文件，寻找main.cc的头文件是否还包含别的头文件，以此类推，如果某个头文件找不到，这样就无法继续后续的查找过程，就会报错(无法知道那个找不到的头文件是否包含其他头文件)；如果找到了所有main.cc依赖的头文件(也就是说最后找到的那些头文件不再包含其他头文件了)，该命令就完美的执行完毕，并返回所有main.cc依赖的程序。
 
-个程序所依赖的程序。刚开始我以为当前目录指的是main.cc所在目录，但后来的实验告诉我，当前目录并不是这个意思，详见以下的解释：
-
-执行上面这条命令后，首先进入程序main.cc,寻找其头文件，再通过main.cc的头文件，寻找main.cc的头文件是否还包含别的头文
-
-件，以此类推，如果某个头文件找不到，这样就无法继续后续的查找过程，就会报错(无法知道那个找不到的头文件是否包含其他头文件)；如果找到了所
-
-有依赖的头文件(也就是说最后找到的那些头文件不再包含其他头文件了)，该命令就完美的执行完毕，并返回所有main.cc依赖的程序。
-
-现在关键的问题就是该命令是如何查找头文件的？为了搞清这一过程，我们将上面这条命令和下面这条命令进行对比，查看它们的执行结果分别是什么，
-
-如此一来，我们就可以真正了解查找头文件的过程是怎样的了(也就是可以搞清查找头文件的过程中，先在当前目录中搜寻头文件的当前目录指的是什
-
-么)：
+现在关键的问题就是该命令是如何查找头文件的？为了搞清这一过程，我们将上面这条命令和下面这条命令进行对比，查看它们的执行结果分别是什么，如此一来，我们就可以真正了解查找头文件的过程是怎样的了(也就是可以搞清查找头文件的过程中，先在当前目录中搜寻头文件的当前目录指的是什么)：
 
 g++ -MM -g -Wall -Wshadow -I../machine -DTHREADS -DHOSTS_ALPHA -DCHANGED main.cc
+
+从下图中我们可以看到，第一条命令返回的结果是：
+
+main.o: main.cc copyright.h utility.h ../machine/sysdep.h \
+
+../threads/copyright.h system.h thread.h scheduler.h list.h \
+
+../machine/interrupt.h ../threads/list.h ../machine/stats.h \
+
+../machine/timer.h ../threads/utility.h
+
+也就是main.cc依赖的所有的头文件的名称(包含路径)
+
+而第二条命令执行后却报错了，由此我们可以推断当前目录指的是当前寻找到的头文件所在的目录，原因如下：报错信息说从utility.h的第78行和main.cc的第55行(main.cc通过utility.h间接引用)，都可以引用到头文件sysdep.h,然而从sysdep.h无法找到其第14行引用的头文件copyright.h，如果说当前目录指命令行切换到的路径，由于copyright.h这一文件是在~/CSC/nachos-3.4-UALR05/nachos-3.4/code/threads目录中，是不应该报错的，因此当前目录指的是当前寻找到的头文件所在的目录，由于当前寻找到的头文件是sysdep.h,而sysdep.h所在目录是~/CSC/nachos-3.4-UALR05/nachos-3.4/code/machine，所以当前目录是~/CSC/nachos-3.4-UALR05/nachos-3.4/code/machine，这样的话对于第二条命令来说：gcc先在当前目录~/CSC/nachos-3.4-UALR05/nachos-3.4/code/machine中寻找copyright.h，没找到，然后去看-I列出的路径../machine，这个路径和~/CSC/nachos-3.4-UALR05/nachos-3.4/code/machine等价，因此从-I列出的路径也是无法找到copyright.h的，因此报错；而第一条命令由于-I列出了../threads这一路径，可以找到copyright.h
+
+p.s.    ../**这种写法..是指的哪些省略信息？答：指的是当前终端切换到的路径回退一层所在路径，以上文来说，当前终端切换到的路径是~/CSC/nachos-3.4-UALR05/nachos-3.4/code/threads,回退一层就是~/CSC/nachos-3.4-UALR05/nachos-3.4/code，因此..指的是~/CSC/nachos-3.4-UALR05/nachos-3.4/code/
+
+
 
 ![gcc2](https://github.com/alan6frey/osdesign/blob/master/images/gcc2.png)
 
@@ -107,3 +113,5 @@ g++ -MM -g -Wall -Wshadow -I../machine -DTHREADS -DHOSTS_ALPHA -DCHANGED main.cc
 参考链接：https://www.cnblogs.com/xiel/p/3613919.html
 
 https://blog.csdn.net/betty13006159467/article/details/78394974
+
+https://www.cnblogs.com/xiel/p/3613919.html
