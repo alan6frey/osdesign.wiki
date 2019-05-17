@@ -7,6 +7,7 @@ gcc编译器能将C、C++语言源程序、汇编程序和目标程序编译、�
 与一般的编译器相比， gcc编译产生的代码的执行效率平均要高20%~30%
 
 _**gcc通过后缀来区别输入文件的类别：**_
+
 .c为后缀的文件，C语言源代码文件；
 
 .a为后缀的文件，是由目标文件构成的函数库文件；
@@ -62,6 +63,7 @@ gcc [options] [filenames]
 第一点，首先介绍，包含头文件的两种方式：
 
 第一种用尖括号，形如：
+
 #include <stdio.h>
 	
 这时预处理程序cpp只在系统预设包含文件目录(如/usr/include)中搜寻相应的文件
@@ -96,7 +98,7 @@ g++ -MM -g -Wall -Wshadow -I../threads -I../machine -DTHREADS -DHOSTS_ALPHA -DCH
 
 g++ -MM -g -Wall -Wshadow -I../machine -DTHREADS -DHOSTS_ALPHA -DCHANGED main.cc
 
-
+![gcc2](https://github.com/alan6frey/osdesign/blob/master/images/gcc2.png)
 
 
 
