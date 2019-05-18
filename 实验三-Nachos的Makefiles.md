@@ -58,7 +58,7 @@ gcc [options] [filenames]
 
 5.-O2，比-O更好的优化编译、连接，当然整个编译、连接过程会更慢。
 
-6.-Idirname，将dirname所指出的目录加入到程序头文件目录列表中，是在预编译过程中使用的参数，这个命令有几点需要介绍
+6.-Idirname，(I是include的简写)将dirname所指出的目录加入到程序头文件目录列表中，是在预编译过程中使用的参数，这个命令有几点需要介绍
 
 第一点，首先介绍，包含头文件的两种方式：
 
@@ -106,6 +106,16 @@ p.s.    ../**这种写法..是指的哪些省略信息？答：指的是当前�
 
 ![gcc2](https://github.com/alan6frey/osdesign/blob/master/images/gcc2.png)
 
+7.-Ldirname，(L是link的简写)将dirname所指出的目录加入到程序函数库文件的目录列表中，是在连接过程中使用的参数。
+在预设状态下，连接程序ld在系统的预设路径中(如/usr/lib)寻找所需要的库文件
+这个选项告诉连接程序，_**首先**_到-L指定的目录中去寻找，然后到系统预设路径中寻找，如果函数库存放在多个目录下，就需要依次使用这个选项，给出相应的存放目录。有关Linux系统中库的更详细介绍见： https://blog.csdn.net/dong_zhao_/article/details/80603535
+
+8.-lname，(l是link的简写)在连接时，装载名字为“libname.a”的函数库，该函数库位于系统预设的目录或者由-L选项确定的目录下。
+例如，-lm表示连接名为“libm.a”的数学函数库。
+
+_**gcc的使用**_
+
+
 
 
 
@@ -115,3 +125,5 @@ p.s.    ../**这种写法..是指的哪些省略信息？答：指的是当前�
 https://blog.csdn.net/betty13006159467/article/details/78394974
 
 https://www.cnblogs.com/xiel/p/3613919.html
+
+https://blog.csdn.net/dong_zhao_/article/details/80603535
