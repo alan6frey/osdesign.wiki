@@ -142,6 +142,23 @@ makefile带来的好处就是“自动化编译”，一旦写好，只需要一
 _**makefile文件里的主要内容，是关于：**_target目标文件是从哪些别的文件(dependencies依靠文件)中产生的，产生target目标文件的命令是什么，也就是说makefile的基本格式是
 ![makefile1](https://github.com/alan6frey/osdesign/blob/master/images/makefile1.png)
 
+GNU Make的主要工作是读进一个文本文件 makefile，并解释makefile中的指令
+
+make会检查磁盘上的文件，如果目标文件的时间戳（该文件生成或被改动的时间）比它的任何一个依靠文件旧的话， make就执行相应的命令，以便更新目标文件
+
+_**makefile的一个简单例子：**_
+
+ === makefile 开始 ===     
+myprog : foo.o bar.o       
+  gcc foo.o bar.o -o myprog          
+foo.o : foo.c foo.h bar.h      
+  gcc -c foo.c -o foo.o     
+bar.o : bar.c bar.h       
+  gcc -c bar.c -o bar.o     
+=== makefile 结束 ===
+
+
+
 
 
 
