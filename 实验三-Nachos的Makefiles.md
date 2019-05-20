@@ -142,7 +142,9 @@ makefile带来的好处就是“自动化编译”，一旦写好，只需要一
 _**makefile文件里的主要内容，是关于：**_target目标文件是从哪些别的文件(dependencies依靠文件)中产生的，产生目标文件的命令是什么，也就是说makefile的基本格式是
 
 target...:dependencies...
+
      command
+
      ...
 
 
