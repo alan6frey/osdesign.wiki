@@ -139,13 +139,9 @@ _**二.makefile的介绍**_
 
 makefile带来的好处就是“自动化编译”，一旦写好，只需要一个make命令，整个工程完全自动编译，极大地提高了软件开发的效率。
 
-_**makefile文件里的主要内容，是关于：**_target目标文件是从哪些别的文件(dependencies依靠文件)中产生的，产生目标文件的命令是什么，也就是说makefile的基本格式是
+_**makefile文件里的主要内容，是关于：**_target目标文件是从哪些别的文件(dependencies依靠文件)中产生的，产生target目标文件的命令是什么，也就是说makefile的基本格式是
 
-_**target...:dependencies...**_
 
-     _**command**_
-
-     _**...**_
 
 
 
