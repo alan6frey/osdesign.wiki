@@ -147,6 +147,12 @@ GNU Make的主要工作是读进一个文本文件 makefile，并解释makefile�
 make会检查磁盘上的文件，如果目标文件的时间戳（该文件生成或被改动的时间）比它的任何一个依靠文件旧的话， make就执行相应的命令，以便更新目标文件
 
 _**makefile的一个简单例子：**_
+![makefile2](https://github.com/alan6frey/osdesign/blob/master/images/makefile2.png)
+正如上图中所述，需要特别注意两点：
+
+_**myprog是这个makefile文件的最终目标**_
+
+_**makefile的命令(command)前面必须是Tab**_
 
  
 参考链接：https://www.cnblogs.com/xiel/p/3613919.html
