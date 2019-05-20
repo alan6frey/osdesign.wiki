@@ -148,13 +148,22 @@ make会检查磁盘上的文件，如果目标文件的时间戳（该文件生�
 
 _**makefile的一个简单例子：**_
 
- === makefile 开始 ===     
-myprog : foo.o bar.o       
-  gcc foo.o bar.o -o myprog          
-foo.o : foo.c foo.h bar.h      
-  gcc -c foo.c -o foo.o     
-bar.o : bar.c bar.h       
-  gcc -c bar.c -o bar.o     
+ === makefile 开始 ===
+     
+myprog : foo.o bar.o
+       
+  gcc foo.o bar.o -o myprog 
+
+         
+foo.o : foo.c foo.h bar.h
+      
+  gcc -c foo.c -o foo.o
+
+     
+bar.o : bar.c bar.h 
+      
+  gcc -c bar.c -o bar.o 
+    
 === makefile 结束 ===
 
 
