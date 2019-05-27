@@ -176,6 +176,9 @@ _**更复杂的makefile的例子**_
  ![makefile3](https://github.com/alan6frey/osdesign/blob/master/images/makefile3.png)
 详细的说明见上图
 
+三.Nachos的makefiles结构
+
+
  
 参考链接：https://www.cnblogs.com/xiel/p/3613919.html
 
