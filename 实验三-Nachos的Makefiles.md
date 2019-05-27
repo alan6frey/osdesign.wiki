@@ -185,6 +185,20 @@ _**三.Nachos的Makefiles结构**_
 
 _**Makefile：**_
 
+首先我们看没有后缀的Makefile文件：Makefile，首先如下图所示打开这个文件查看一下这个文件的内容
+![makefile5](https://github.com/alan6frey/osdesign/blob/master/images/makefile5.png)
+![makefile6](https://github.com/alan6frey/osdesign/blob/master/images/makefile6.png)
+我们可以看到Makefile包含了：Makefile.local和../Makefile.common,包含的方式是通过如下代码块：
+
+`ifndef MAKEFILE_THREADS`
+`define MAKEFILE_THREADS`
+`……`
+`include Makefile.local`
+`include ../Makefile.common`
+
+`endif # MAKEFILE_THREADS`
+
+
  
 参考链接：https://www.cnblogs.com/xiel/p/3613919.html
 
