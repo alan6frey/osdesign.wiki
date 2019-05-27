@@ -171,7 +171,10 @@ make会在当前目录下找名字叫“Makefile”或“makefile”的文件。
 接下来对文件bar.o做类似的检查，依靠文件在这里是文件bar.c和bar.h 
 
 现在,make 回到‘myprog’的规则。如果刚才两个规则中的任何一个被执行，myprog 就需要重建（因为其中一个 .o 文件就会比 ‘myprog’新），因此连接命令将被执行。
- 
+
+_**更复杂的makefile的例子**_
+ ![makefile3](https://github.com/alan6frey/osdesign/blob/master/images/makefile3.png)
+详细的说明见上图
 
  
 参考链接：https://www.cnblogs.com/xiel/p/3613919.html
