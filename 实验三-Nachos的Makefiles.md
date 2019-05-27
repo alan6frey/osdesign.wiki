@@ -191,12 +191,17 @@ _**Makefile：**_
 我们可以看到Makefile包含了：Makefile.local和../Makefile.common,包含的方式是通过如下代码块：
 
 `ifndef MAKEFILE_THREADS`
+
 `define MAKEFILE_THREADS`
+
 `……`
+
 `include Makefile.local`
+
 `include ../Makefile.common`
 
 `endif # MAKEFILE_THREADS`
+
 
 
  
