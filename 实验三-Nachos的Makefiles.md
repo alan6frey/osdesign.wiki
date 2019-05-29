@@ -202,6 +202,10 @@ _**Makefile：**_
 
 `endif # MAKEFILE_THREADS`
 
+_**Makefile.local:**_
+
+该文件定义了一系列宏：CCFILES, INCPATH, SFILES和DEFINES，以threads文件夹中的Makefile.local为例，我们看看该文件是怎么定义这些宏的
+
 
 
  
