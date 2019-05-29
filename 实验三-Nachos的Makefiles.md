@@ -205,6 +205,13 @@ _**Makefile：**_
 _**Makefile.local:**_
 
 该文件定义了一系列宏：CCFILES, INCPATH, SFILES和DEFINES，以threads文件夹中的Makefile.local为例，我们看看该文件是怎么定义这些宏的
+![makefile7](https://github.com/alan6frey/osdesign/blob/master/images/makefile7.png)
+从该图中我们可以看到如果想添加更多的c++文件，应该添加到CCFILES中；如果我们想make c语言文件(.c),我们可以定义CFILES
+
+_**../Makefile.common:**_
+
+为了获取和系统有关(system-dependent)的定义,../Makefile.common包含了文件../Makefile.dep
+![makefile8](https://github.com/alan6frey/osdesign/blob/master/images/makefile8.png)
 
 
 
