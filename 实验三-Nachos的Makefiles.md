@@ -213,6 +213,15 @@ _**../Makefile.common:**_
 为了获取和系统有关(system-dependent)的定义,../Makefile.common包含了文件../Makefile.dep
 ![makefile8](https://github.com/alan6frey/osdesign/blob/master/images/makefile8.png)
 
+这些系统相关的定义包括：
+
+宏CPP, CC, LD和AS (C Preprocessor, C++ Compiler, C++ Linker and Assembler，即C预处理器，C++编译器，C++链接器和汇编器)
+
+宏HOST, arch, CPPFLAGS, GCCDIR, LDFLAGS和ASFLAGS
+
+为子目录定义的宏: arch_dir, obj_dir, bin_dir和depends_dir
+
+
 
 
  
