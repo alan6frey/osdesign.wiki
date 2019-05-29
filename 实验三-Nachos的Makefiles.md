@@ -221,7 +221,9 @@ _**../Makefile.common:**_
 
 为子目录定义的宏: arch_dir, obj_dir, bin_dir和depends_dir，这些定义都可以在../Makefile.dep中找到
 
+vpath是makefile中的特殊变量，如果没有这个变量，make只会在当前路径寻找相关文件，定义后，当前路径找不到就到指定路径下找。
 
+![makefile9](https://github.com/alan6frey/osdesign/blob/master/images/makefile9.png)
 
 
  
