@@ -219,7 +219,7 @@ _**../Makefile.common:**_
 
 宏HOST, arch, CPPFLAGS, GCCDIR, LDFLAGS和ASFLAGS
 
-为子目录定义的宏: arch_dir, obj_dir, bin_dir和depends_dir
+为子目录定义的宏: arch_dir, obj_dir, bin_dir和depends_dir，这些定义都可以在../Makefile.dep中找到
 
 
 
