@@ -225,7 +225,7 @@ vpath是makefile中的特殊变量，如果没有这个变量，make只会在当
 
 ![makefile9](https://github.com/alan6frey/osdesign/blob/master/images/makefile9.png)
 
-
+从上图可见定义了CFLAGS,这是编译时gcc的编译选项
  
 参考链接：https://www.cnblogs.com/xiel/p/3613919.html
 
