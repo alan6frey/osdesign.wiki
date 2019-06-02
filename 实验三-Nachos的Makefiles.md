@@ -225,7 +225,7 @@ vpath是makefile中的特殊变量，如果没有这个变量，make只会在当
 
 ![makefile9](https://github.com/alan6frey/osdesign/blob/master/images/makefile9.png)
 
-从上图可见定义了CFLAGS,这是编译时gcc的编译选项，编译选项中变量INCPATH,DEFINES的定义见文件Makefile.local;HOST的定义见文件Makefile.dep
+从上图可见定义了CFLAGS,这是编译时gcc的编译选项，编译选项中变量INCPATH,DEFINES的定义见文件Makefile.local;HOST的定义见文件Makefile.dep。这部分我们可以看到单看Makefile.common文件的话，是找不到INCPATH,DEFINES这两个定义的，那么Makefile.common这个文件是如何让这两个定义起作用的呢。在这里我想这是因为我们最后用到的都是Makefile，而Makefile首先包含了Makefile.local，然后包含了Makefile.common,而由参考链接中所说，包含头文件就相当于把这个头文件的内容全部键入到Makefile中，所以说上面的包含过程就相当于先定义了INCPATH,DEFINES,再引用它们，所以没有问题(从这里也可以看出头文件包含的顺序是很重要的)。因为我们在命令行(终端)中不会单独引用Makefile.common文件，所以从Makefile.common中找不到(这里的找包括直接找和间接找)那两个定义也是没关系的。
 
  
 参考链接：https://www.cnblogs.com/xiel/p/3613919.html
@@ -235,3 +235,7 @@ https://blog.csdn.net/betty13006159467/article/details/78394974
 https://www.cnblogs.com/xiel/p/3613919.html
 
 https://blog.csdn.net/dong_zhao_/article/details/80603535
+
+有关头文件包含顺序的介绍：https://yq.aliyun.com/articles/246476/
+
+https://blog.csdn.net/u012234115/article/details/37929715
