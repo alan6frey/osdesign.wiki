@@ -240,6 +240,10 @@ cc_ofiles = $(CCFILES:%.cc=$(obj_dir)/%.o)
 ofiles = $(cc_ofiles) $(c_ofiles) $(s_ofiles)
 
 前三句命令将SFILES（CFILES, CCFILES）中的所有字符串结尾的.s(.c,.cc)替换为.o，并在其前面加上路径,第四句命令将上述三个宏放在一起，为后面生成最终目标做准备。
+
+接下来的命令生成最终目标nachos,首先定义宏program为最终目标nachos，注意这里我们需要指定nachos所在的文件夹B，这样系统从当前命令行所在路径A向下找，nachos最终所在文件夹是A/B,以这句命令为例，首先我们看文件夹B是什么，这里文件夹B是用一个变量bin_dir指代的，该变量定义在Makefile.dep中，我们发现Makefile.dep中根据操作系统的不同，赋予变量arch的值也不同，从而bin_dir的值也不同(arch_dir=arch/$(arch),bin_dir=$(arch_dir)/bin),这里由于我们用的Ubuntu 32位系统，如下面第二个图所示，if语句定位在此处，arch=unknown-i386-linux,因此bin_dir=arch/unknown-i386-linux/bin,以命令行当前路径~/CSC/nachos-3.4-UALR05/nachos-3.4/code/thread为例，则最终nachos在文件夹~/CSC/nachos-3.4-UALR05/nachos-3.4/code/thread/arch/unknown-i386-linux/bin中
+![makefile12](https://github.com/alan6frey/osdesign/blob/master/images/makefile12.png)
+![makefile11](https://github.com/alan6frey/osdesign/blob/master/images/makefile11.png)
  
 参考链接：https://www.cnblogs.com/xiel/p/3613919.html
 
