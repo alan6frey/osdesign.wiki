@@ -244,6 +244,20 @@ ofiles = $(cc_ofiles) $(c_ofiles) $(s_ofiles)
 接下来的命令生成最终目标nachos,首先定义宏program为最终目标nachos，注意这里我们需要指定nachos所在的文件夹B，这样系统从当前命令行所在路径A向下找，nachos最终所在文件夹是A/B,以这句命令为例，首先我们看文件夹B是什么，这里文件夹B是用一个变量bin_dir指代的，该变量定义在Makefile.dep中，我们发现Makefile.dep中根据操作系统的不同，赋予变量arch的值也不同，从而bin_dir的值也不同(arch_dir=arch/$(arch),bin_dir=$(arch_dir)/bin),这里由于我们用的Ubuntu 32位系统，如下面第二个图所示，if语句定位在此处，arch=unknown-i386-linux,因此bin_dir=arch/unknown-i386-linux/bin,以命令行当前路径~/CSC/nachos-3.4-UALR05/nachos-3.4/code/thread为例，则最终nachos在文件夹~/CSC/nachos-3.4-UALR05/nachos-3.4/code/thread/arch/unknown-i386-linux/bin中
 ![makefile12](https://github.com/alan6frey/osdesign/blob/master/images/makefile12.png)
 ![makefile11](https://github.com/alan6frey/osdesign/blob/master/images/makefile11.png)
+
+这之后的规则是：
+	$(program): $(ofiles)
+
+	$(bin_dir)/% :
+
+		@echo ">>> Linking" $@ "<<<"
+
+		$(LD) $^ $(LDFLAGS) -o $@
+
+		ln -sf $@ $(notdir $@)
+
+首先规则$(program): $(ofiles)定义了nachos依赖的文件，下面那四行是第二个规则，第二个规则目标中的%将匹配其它规则的目标，最后匹配的结果可使该规则和其它规则合并(第二条规则因没有依赖文件所以一定要和别的规则合并)。事实上第二个规则和第一个规则会合并(有关这两个规则为什么会合并可看GNU make手册第55页)
+
  
 参考链接：https://www.cnblogs.com/xiel/p/3613919.html
 
