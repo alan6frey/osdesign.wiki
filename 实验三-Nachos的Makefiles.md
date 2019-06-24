@@ -247,12 +247,12 @@ ofiles = $(cc_ofiles) $(c_ofiles) $(s_ofiles)
 
 这之后的规则是：
 	
-     `program = $(bin_dir)/nachos`
-	`$(program): $(ofiles)`
-	`$(bin_dir)/% :`
-		`@echo ">>> Linking" $@ "<<<"`
-		`$(LD) $^ $(LDFLAGS) -o $@`
-		`ln -sf $@ $(notdir $@)`
+    program = $(bin_dir)/nachos
+	$(program): $(ofiles)
+	$(bin_dir)/% :
+		@echo ">>> Linking" $@ "<<<"
+		$(LD) $^ $(LDFLAGS) -o $@
+		ln -sf $@ $(notdir $@)
 
 首先规则$(program): $(ofiles)定义了nachos依赖的文件，下面那四行是第二个规则，第二个规则目标中的%将匹配其它规则的目标，最后匹配的结果可使该规则和其它规则合并(第二条规则因没有依赖文件所以一定要和别的规则合并)。事实上第二个规则和第一个规则会合并(有关这两个规则为什么会合并可看GNU make手册第55页)
 
