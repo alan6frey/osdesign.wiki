@@ -246,7 +246,8 @@ ofiles = $(cc_ofiles) $(c_ofiles) $(s_ofiles)
 ![makefile11](https://github.com/alan6frey/osdesign/blob/master/images/makefile11.png)
 
 这之后的规则是：
-	$(program): $(ofiles)
+	
+        $(program): $(ofiles)
 
 	$(bin_dir)/% :
 
