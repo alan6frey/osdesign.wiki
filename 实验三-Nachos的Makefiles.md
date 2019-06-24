@@ -247,7 +247,7 @@ ofiles = $(cc_ofiles) $(c_ofiles) $(s_ofiles)
 
 这之后的规则是：
 	
-        `$(program): $(ofiles)`
+     `$(program): $(ofiles)`
 
 	`$(bin_dir)/% :`
 
