@@ -247,7 +247,7 @@ ofiles = $(cc_ofiles) $(c_ofiles) $(s_ofiles)
 
 这之后的规则是：
 	
-    program = $(bin_dir)/nachos
+        program = $(bin_dir)/nachos
 	$(program): $(ofiles)
 	$(bin_dir)/% :
 		@echo ">>> Linking" $@ "<<<"
@@ -256,7 +256,61 @@ ofiles = $(cc_ofiles) $(c_ofiles) $(s_ofiles)
 
 首先规则$(program): $(ofiles)定义了nachos依赖的文件，下面那四行是第二个规则，第二个规则目标中的%将匹配其它规则的目标，最后匹配的结果可使该规则和其它规则合并(第二条规则因没有依赖文件所以一定要和别的规则合并)。事实上第二个规则和第一个规则会合并(有关这两个规则为什么会合并可看GNU make手册第55页)
 
- 
+ln -sf $@ $(notdir $@)命令解释：
+
+根据GNU make手册有：
+
+$@ 
+
+表示规则的目标文件名。如果目标是一个文档文件（Linux中，一般称.a文件为
+文档文件，也称为静态库文件），那么它代表这个文档的文件名。在多目标模式
+规则中，它代表的是哪个触发规则被执行的目标文件名。
+
+$^ 
+
+规则的所有依赖文件列表，使用空格分隔。如果目标是静态库文件，它所代表的
+只能是所有库成员（.o文件）名。一个文件可重复的出现在目标的依赖中，变量
+“$^”只记录它的一次引用情况。就是说变量“$^”会去掉重复的依赖文件。
+
+因此$@代表最终的目标$(bin_dir)/nachos，也就是：arch/unknown-i386-linux/bin/nachos
+
+对ln命令的简介：
+
+它的功能是为某一个文件在另外一个位置建立一个不同的链接，这个命令最常用的参数是-s，具体用法是：ln –s 源文件 目标文件
+
+ln命令会保持每一处链接文件的同步性，也就是说，不论你改动了哪一处，其它的文件都会发生相同的变化；
+
+ln的链接分软链接和硬链接两种，软链接就是ln–s ** **，它只会在你选定的位置上生成一个文件的镜像，不会占用磁盘空间，硬链接ln** **，没有参数-s， 它会在你选定的位置上生成一个和源文件大小相同的文件，无论是软链接还是硬链接，文件都保持同步变化。
+
+详见https://blog.csdn.net/netwalk/article/details/38039155
+
+因此我们上面的命令就是为arch/unknown-i386-linux/bin/nachos生成一个软链接nachos，该链接被保存在当前命令行所在位置下，我们到文件管理器中查看，发现在这个位置确实生成了一个链接nachos，查看其属性，其类型为：到可执行文件的链接
+
+生成.o文件(目标文件)的规则：
+
+首先是:
+
+    $(obj_dir)/%.o: %.cc
+		@echo ">>> Compiling" $< "<<<"
+		$(CC) $(CFLAGS) -c -o $@ $<
+
+其中$<代表第一个依赖文件
+
+上面规制只列出了与.o文件直接相关的.cc文件，却没有列出.cc文件的依赖文件，为了生成.cc(还可能有.c，.s)的依赖文件，我们在Makefile.common中编写如下规则，它可以自动生成.cc(以及可能的.c,.s)文件的所有直接和间接的依赖头文件：
+
+    s_dfiles = $(SFILES:%.s=$(depends_dir)/%.d)
+    c_dfiles = $(CFILES:%.c=$(depends_dir)/%.d)
+    cc_dfiles = $(CCFILES:%.cc=$(depends_dir)/%.d)
+    dfiles = $(cc_dfiles) $(c_dfiles) $(s_dfiles)
+
+    $(depends_dir)/%.d: %.cc
+	@echo ">>> Building dependency file for " $< "<<<"
+	@$(SHELL) -ec '$(CC) -MM $(CFLAGS) $< \
+	| sed '\''s@$*.o[ ]*:@$(depends_dir)/$(notdir $@) $(obj_dir)/&@g'\'' > $@‘
+
+$(CC) -MM $(CFLAGS) $<用来生成依赖文件，利用sed将依赖文件.d存储到指定的$(depends_dir)文件夹下，并指明这些.d文件与$(obj_dir)文件夹中.o文件的生成有关
+
+
 参考链接：https://www.cnblogs.com/xiel/p/3613919.html
 
 https://blog.csdn.net/betty13006159467/article/details/78394974
