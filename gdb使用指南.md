@@ -1,1 +1,0 @@
-加入我们尝试对c++ example中的stack进行调试，首先我们make stack,然后我们用gdb调试stack,输入命令：gdb stack,以后调试过程参考nachos介绍书13页最下面及以后内容即可。
